@@ -101,20 +101,37 @@ public static class DbInitializer
         }
     }
 
-    /// <summary>Legt den Admin admin/admin an, wenn es noch keinen Benutzer gibt (Passwort-Änderung beim ersten Login erzwungen).</summary>
+    /// <summary>Die Variable mit dem Passwort des angelegten Admins (Installation ohne Einrichten: Mattiverse setzt einen erzeugten Wert).</summary>
+    public const string AdminPasswordVariable = "MATPLAY_ADMIN_PASSWORD";
+
+    /// <summary>
+    /// Legt den Admin <c>admin</c> an, wenn es noch keinen Benutzer gibt: mit dem Passwort aus <c>MATPLAY_ADMIN_PASSWORD</c> (dann ohne erzwungene
+    /// Änderung), sonst wie bisher admin/admin mit erzwungener Passwort-Änderung beim ersten Login. Ein bestehendes Konto wird nie geändert.
+    /// </summary>
     public static void SeedAdmin(AppDbContext db, ILogger logger)
     {
         if (db.Users.Any()) return;
+
+        var given = Environment.GetEnvironmentVariable(AdminPasswordVariable);
+        var headless = !string.IsNullOrWhiteSpace(given);
 
         db.Users.Add(new User
         {
             Username = "admin",
             DisplayName = "Administrator",
             Role = Roles.Admin,
-            PasswordHash = PasswordHasher.Hash("admin"),
-            MustChangePassword = true,
+            PasswordHash = PasswordHasher.Hash(headless ? given! : "admin"),
+            MustChangePassword = !headless,
         });
         db.SaveChanges();
-        logger.LogWarning("Admin-Benutzer angelegt: admin / admin – Passwort bitte ändern!");
+
+        if (headless)
+        {
+            logger.LogInformation("Admin-Benutzer admin angelegt, Passwort aus {Variable}.", AdminPasswordVariable);
+        }
+        else
+        {
+            logger.LogWarning("Admin-Benutzer angelegt: admin / admin – Passwort bitte ändern!");
+        }
     }
 }

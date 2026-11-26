@@ -35,8 +35,9 @@ public class PlayFactory : WebApplicationFactory<Program>
     {
     }
 
-    protected PlayFactory(bool withKey, string? authority, bool reachable = true)
+    protected PlayFactory(bool withKey, string? authority, bool reachable = true, string? adminPassword = null)
     {
+        Environment.SetEnvironmentVariable(MatPlay.Data.DbInitializer.AdminPasswordVariable, adminPassword);
         _authority = authority;
         _reachable = reachable;
         Environment.SetEnvironmentVariable("MATPLAY_DATA", _data);
@@ -148,6 +149,12 @@ public sealed class NoKeyFactory() : PlayFactory(withKey: false, authority: null
 public sealed class IdentityFactory() : PlayFactory(withKey: true, authority: IdentityFactory.Authority)
 {
     public const string Authority = "http://identity.test";
+}
+
+/// <summary>Eine Installation ohne Einrichten, wie Mattiverse sie macht: <c>MATPLAY_ADMIN_PASSWORD</c> und MatIdentity sind gesetzt.</summary>
+public sealed class HeadlessFactory() : PlayFactory(withKey: true, authority: IdentityFactory.Authority, adminPassword: HeadlessFactory.Password)
+{
+    public const string Password = "Generated-0123456789";
 }
 
 /// <summary>Mit <c>MATIDENTITY_AUTHORITY</c> auf eine Adresse, unter der nichts antwortet (MatIdentity ist aus).</summary>

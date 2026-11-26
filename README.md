@@ -52,6 +52,7 @@ Keine davon ist Pflicht; ohne die `MAT*`-Variablen verhält sich MatPlay wie bis
 | Variable | Standard | Bedeutung |
 |---|---|---|
 | `MATPLAY_DATA` | `/data` (Container), lokal `appdata/` | Datenverzeichnis: `db/`, `config/`, `keys/` |
+| `MATPLAY_ADMIN_PASSWORD` | – | Passwort des Admins `admin`, der angelegt wird, solange es keinen Benutzer gibt (dann ohne erzwungene Änderung); Mattiverse setzt einen erzeugten Wert. Nicht gesetzt = `admin` / `admin` mit erzwungener Änderung wie bisher |
 | `APP_VERSION` | `local-<datum>` | Angezeigte Version (setzt der CI-Build) |
 | `MAT_API_KEY` | – | Schlüssel für den geschützten Teil der [Plattform-API](#plattform-api) (Header `X-Api-Key`). Nicht gesetzt = dort nur Tokens von MatIdentity |
 | `MATIDENTITY_AUTHORITY` | – | Öffentliche Adresse von [MatIdentity](#anmeldung-über-matidentity) (`https://id.example.com`). Gesetzt = Anmeldung über MatIdentity |

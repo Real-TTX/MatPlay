@@ -14,7 +14,7 @@ internal static partial class Forms
     public static string Token(string html) => TokenRegex().Match(html).Groups[1].Value;
 
     /// <summary>Meldet <paramref name="browser"/> lokal als admin/admin an (über <c>?local=1</c>, das geht mit und ohne MatIdentity).</summary>
-    public static async Task<HttpResponseMessage> SignInLocallyAsync(HttpClient browser)
+    public static async Task<HttpResponseMessage> SignInLocallyAsync(HttpClient browser, string password = "admin")
     {
         var page = await browser.GetAsync("/account/login?local=1");
         Assert.Equal(HttpStatusCode.OK, page.StatusCode);
@@ -22,12 +22,29 @@ internal static partial class Forms
         {
             ["__RequestVerificationToken"] = Token(await page.Content.ReadAsStringAsync()),
             ["Username"] = "admin",
-            ["Password"] = "admin",
+            ["Password"] = password,
         }));
     }
 
     [GeneratedRegex(@"name=""__RequestVerificationToken"" type=""hidden"" value=""([^""]+)""")]
     private static partial Regex TokenRegex();
+}
+
+/// <summary>Eine Installation ohne Einrichten (<c>MATPLAY_ADMIN_PASSWORD</c>): der angelegte Admin hat dieses Passwort, nicht <c>admin</c>, und muss es nicht ändern.</summary>
+public sealed class HeadlessInstallTests(HeadlessFactory site) : IClassFixture<HeadlessFactory>
+{
+    [Fact]
+    public async Task The_seeded_administrator_has_the_given_password_and_is_not_asked_to_change_it()
+    {
+        var browser = site.Browser();
+
+        // admin/admin einer Installation von Hand gibt es hier nicht.
+        Assert.Equal(HttpStatusCode.OK, (await Forms.SignInLocallyAsync(browser)).StatusCode);
+
+        var signedIn = await Forms.SignInLocallyAsync(browser, HeadlessFactory.Password);
+        Assert.Equal(HttpStatusCode.Redirect, signedIn.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await browser.GetAsync("/admin/users")).StatusCode);
+    }
 }
 
 /// <summary>Ohne <c>MATIDENTITY_AUTHORITY</c> ändert sich nichts: das lokale Formular wie bisher.</summary>
