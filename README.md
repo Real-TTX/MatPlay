@@ -181,7 +181,7 @@ MatPlay folgt dem Mat-Design-System (Projekt *MatDesign*, Regelwerk + Toolkit). 
 `wwwroot/matui/` (`CODE-03`: kopieren, nicht verlinken) und wird per Neu-Kopieren aktualisiert;
 die Version steht in der ersten Zeile von `matui.css` – `node tools/matui-check.js <MatPlay-Ordner>`
 im MatDesign-Repo zeigt, ob die Kopie aktuell ist. Die Akzentfarbe von MatPlay (`#00819b`) ist dort
-registriert (`<html data-app="matplay">`).
+registriert (`<html data-app="matplay">`). Der Look ist `airy` (`data-look` am `<html>` in jedem Layout, MatDesign-Regel COLOR-12).
 
 Konventionen: Shell, Menü, Toolbar, Pager, Tabellen, Formulare, Dialoge, Picker und Theme-Umschalter
 kommen aus dem Toolkit; eigene Klassen heißen `mp-*` und nutzen nur `--mat-*`-Tokens. Keine
