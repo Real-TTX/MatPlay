@@ -1,5 +1,5 @@
 // MatPlay Service Worker – Shell-Caching für PWA
-const CACHE = 'matplay-v7';
+const CACHE = 'matplay-v8';
 const SHELL = [
     '/css/app.css',
     '/matui/matui.css',
