@@ -27,7 +27,7 @@ Als PWA installierbar, mit Wake-Lock („Display bleibt an") am Spieltisch.
 - ⚙️ **Globale Einstellungen** – Administration → Einstellungen (Registrierung, Kürzel-Länge)
 - 👤 **Anonym spielbar** – Spiele erstellen ohne Konto; lokale Anmeldung mit Rollen (Admin, User, Anonym)
 - 📱 **PWA** – installierbar, Offline-Shell, Screen Wake Lock (Android & iOS ≥ 16.4)
-- 🌗 **Mat-Design** – nutzt das MatUi-Toolkit der Mat-Apps (System / Hell / Dunkel, flach, barrierearm)
+- 🌗 **Mat-Design** – nutzt das MatUi-Toolkit der Mat-Apps (System / Hell / Dunkel, luftiger Look, barrierearm)
 
 ## Screenshots
 
