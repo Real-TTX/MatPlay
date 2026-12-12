@@ -56,7 +56,7 @@ public sealed class PlatformApiTests(PlayFactory site) : IClassFixture<PlayFacto
 
         using var doc = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
         var root = doc.RootElement;
-        Assert.Equal(1, root.GetProperty("contract").GetInt32());
+        Assert.Equal(2, root.GetProperty("contract").GetInt32());
         var app = root.GetProperty("app");
         Assert.Equal("matplay", app.GetProperty("id").GetString());
         Assert.Equal("MatPlay", app.GetProperty("name").GetString());

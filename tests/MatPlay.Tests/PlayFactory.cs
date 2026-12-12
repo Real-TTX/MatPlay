@@ -147,6 +147,7 @@ internal sealed class CallbackHook : IStartupFilter
         var person = new MatIdentityPerson(Query("sub") ?? "", Query("email"), Query("name"), null, Query("role"), "the.id.token", new ClaimsPrincipal())
         {
             SessionId = Query("sid"),
+            EmailVerified = true,
         };
         http.Response.Redirect(await MatIdentitySignIn.CompleteSignInAsync(http, person, "/"));
     }
